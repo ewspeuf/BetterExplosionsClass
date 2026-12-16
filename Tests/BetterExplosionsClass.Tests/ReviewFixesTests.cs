@@ -5,7 +5,7 @@ using PlayerState;
 using Unity.Entities;
 using Xunit;
 
-namespace BetterExplosivesClass.Tests
+namespace BetterExplosionsClass.Tests
 {
     public class ReviewFixesTests
     {
@@ -66,17 +66,17 @@ namespace BetterExplosivesClass.Tests
         }
 
         [Fact]
-        public void ExplosivesMenu_CanEditSettings_AllowsTitleAndHost_BlocksRemoteClient()
+        public void ExplosionsMenu_CanEditSettings_AllowsTitleAndHost_BlocksRemoteClient()
         {
-            Assert.True(ExplosivesMenu.CanEditSettings(inGame: false, hasLocalServer: false));
-            Assert.True(ExplosivesMenu.CanEditSettings(inGame: true, hasLocalServer: true));
-            Assert.False(ExplosivesMenu.CanEditSettings(inGame: true, hasLocalServer: false));
+            Assert.True(ExplosionsMenu.CanEditSettings(inGame: false, hasLocalServer: false));
+            Assert.True(ExplosionsMenu.CanEditSettings(inGame: true, hasLocalServer: true));
+            Assert.False(ExplosionsMenu.CanEditSettings(inGame: true, hasLocalServer: false));
         }
 
         [Fact]
-        public void BetterExplosivesMod_CanBeUnloaded_ReturnsFalse_ToPreventDuplicateEcsSystems()
+        public void BetterExplosionsMod_CanBeUnloaded_ReturnsFalse_ToPreventDuplicateEcsSystems()
         {
-            var mod = new BetterExplosivesMod();
+            var mod = new BetterExplosionsMod();
             Assert.False(mod.CanBeUnloaded());
         }
 

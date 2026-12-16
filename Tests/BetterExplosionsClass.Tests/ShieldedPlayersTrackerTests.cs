@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Xunit;
 
-namespace BetterExplosivesClass.Tests
+namespace BetterExplosionsClass.Tests
 {
     public class ShieldedPlayersTrackerTests
     {

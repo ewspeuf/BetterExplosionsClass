@@ -1,28 +1,28 @@
 using PugMod;
 using UnityEngine;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
-    public class BetterExplosivesMod : IMod
+    public class BetterExplosionsMod : IMod
     {
-        public const string MOD_NAME = "BetterExplosivesClass";
+        public const string MOD_NAME = "BetterExplosionsClass";
         public const string MOD_VERSION = "1.0.0";
 
         public void EarlyInit()
         {
             Debug.Log($"[{MOD_NAME}] v{MOD_VERSION} loading...");
-            BetterExplosivesOptions.Load();
+            BetterExplosionsOptions.Load();
         }
 
         public void Init()
         {
-            ExplosivesMenu.TryInitialize();
-            Debug.Log($"[{MOD_NAME}] Ready. SelfDamage={BetterExplosivesOptions.SelfDamage}");
+            ExplosionsMenu.TryInitialize();
+            Debug.Log($"[{MOD_NAME}] Ready. SelfDamage={BetterExplosionsOptions.SelfDamage}");
         }
 
         public void Shutdown()
         {
-            ExplosivesMenu.Cleanup();
+            ExplosionsMenu.Cleanup();
             Debug.Log($"[{MOD_NAME}] Unloaded.");
         }
 

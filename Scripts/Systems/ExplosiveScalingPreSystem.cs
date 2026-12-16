@@ -8,7 +8,7 @@ using Unity.NetCode;
 using Unity.Transforms;
 using UnityEngine;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
     /// <summary>
     /// Runs right before vanilla ExplosionDamageSystem on ServerSimulation (authoritative)
@@ -99,7 +99,7 @@ namespace BetterExplosivesClass
             {
                 if (_loggedErrors++ < 5)
                 {
-                    Debug.LogWarning($"[{BetterExplosivesMod.MOD_NAME}] ExplosiveScalingPreSystem error: {ex}");
+                    Debug.LogWarning($"[{BetterExplosionsMod.MOD_NAME}] ExplosiveScalingPreSystem error: {ex}");
                 }
             }
         }
@@ -162,7 +162,7 @@ namespace BetterExplosivesClass
                 return;
             }
 
-            bool selfDamage = BetterExplosivesOptions.SelfDamage;
+            bool selfDamage = BetterExplosionsOptions.SelfDamage;
             WorldInfoCD worldInfo = _worldInfoQuery.TryGetSingleton<WorldInfoCD>(out WorldInfoCD wi) ? wi : default;
 
             bool[] staggerFlags = null;

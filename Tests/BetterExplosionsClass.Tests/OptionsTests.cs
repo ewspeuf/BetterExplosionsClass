@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Xunit;
 
-namespace BetterExplosivesClass.Tests
+namespace BetterExplosionsClass.Tests
 {
     public class OptionsTests
     {
@@ -21,24 +21,24 @@ namespace BetterExplosivesClass.Tests
         public void Load_WhenMissing_CreatesDefaultOptionsWithSelfDamageTrue()
         {
             var storage = new InMemoryStorage();
-            BetterExplosivesOptions.Load(storage);
+            BetterExplosionsOptions.Load(storage);
 
-            Assert.True(BetterExplosivesOptions.SelfDamage);
-            Assert.True(storage.FileExists(BetterExplosivesOptions.FILE_PATH));
+            Assert.True(BetterExplosionsOptions.SelfDamage);
+            Assert.True(storage.FileExists(BetterExplosionsOptions.FILE_PATH));
         }
 
         [Fact]
         public void SetSelfDamage_PersistsAndReloadsFalse()
         {
             var storage = new InMemoryStorage();
-            BetterExplosivesOptions.Load(storage);
-            BetterExplosivesOptions.SelfDamage = false;
+            BetterExplosionsOptions.Load(storage);
+            BetterExplosionsOptions.SelfDamage = false;
 
-            BetterExplosivesOptions.ResetToDefaults(new InMemoryStorage());
-            Assert.True(BetterExplosivesOptions.SelfDamage);
+            BetterExplosionsOptions.ResetToDefaults(new InMemoryStorage());
+            Assert.True(BetterExplosionsOptions.SelfDamage);
 
-            BetterExplosivesOptions.Load(storage);
-            Assert.False(BetterExplosivesOptions.SelfDamage);
+            BetterExplosionsOptions.Load(storage);
+            Assert.False(BetterExplosionsOptions.SelfDamage);
         }
 
         [Fact]
@@ -46,34 +46,34 @@ namespace BetterExplosivesClass.Tests
         {
             var storage = new InMemoryStorage();
             byte[] badBytes = Encoding.UTF8.GetBytes("{ not valid json");
-            storage.Files[BetterExplosivesOptions.FILE_PATH] = badBytes;
+            storage.Files[BetterExplosionsOptions.FILE_PATH] = badBytes;
 
-            BetterExplosivesOptions.Load(storage);
+            BetterExplosionsOptions.Load(storage);
 
-            Assert.True(BetterExplosivesOptions.SelfDamage);
-            Assert.True(storage.FileExists(BetterExplosivesOptions.BACKUP_FILE_PATH));
-            Assert.Equal(badBytes, storage.Files[BetterExplosivesOptions.BACKUP_FILE_PATH]);
+            Assert.True(BetterExplosionsOptions.SelfDamage);
+            Assert.True(storage.FileExists(BetterExplosionsOptions.BACKUP_FILE_PATH));
+            Assert.Equal(badBytes, storage.Files[BetterExplosionsOptions.BACKUP_FILE_PATH]);
         }
 
         [Fact]
         public void ResetToDefaults_RestoresSelfDamageTrueAndFiresOptionsChanged()
         {
             var storage = new InMemoryStorage();
-            BetterExplosivesOptions.Load(storage);
-            BetterExplosivesOptions.SelfDamage = false;
+            BetterExplosionsOptions.Load(storage);
+            BetterExplosionsOptions.SelfDamage = false;
             bool fired = false;
             System.Action handler = () => fired = true;
-            BetterExplosivesOptions.OptionsChanged += handler;
+            BetterExplosionsOptions.OptionsChanged += handler;
             try
             {
-                BetterExplosivesOptions.ResetToDefaults(storage);
+                BetterExplosionsOptions.ResetToDefaults(storage);
 
-                Assert.True(BetterExplosivesOptions.SelfDamage);
+                Assert.True(BetterExplosionsOptions.SelfDamage);
                 Assert.True(fired);
             }
             finally
             {
-                BetterExplosivesOptions.OptionsChanged -= handler;
+                BetterExplosionsOptions.OptionsChanged -= handler;
             }
         }
     }

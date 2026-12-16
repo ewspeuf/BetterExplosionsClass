@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
-    internal abstract class ExplosivesOptionBase : RadicalMenuOption
+    internal abstract class ExplosionsOptionBase : RadicalMenuOption
     {
         public abstract void RefreshValueText();
 
@@ -14,7 +14,7 @@ namespace BetterExplosivesClass
         }
     }
 
-    internal sealed class ExplosivesToggleOption : ExplosivesOptionBase
+    internal sealed class ExplosionsToggleOption : ExplosionsOptionBase
     {
         private Func<bool> _getter;
         private Action<bool> _setter;
@@ -115,7 +115,7 @@ namespace BetterExplosivesClass
         }
     }
 
-    internal sealed class ExplosivesResetOption : ExplosivesOptionBase
+    internal sealed class ExplosionsResetOption : ExplosionsOptionBase
     {
         private Func<bool> _canEdit;
 
@@ -139,12 +139,12 @@ namespace BetterExplosivesClass
 
             if (Manager.menu == null || Manager.menu.centerPopUpText == null)
             {
-                BetterExplosivesOptions.ResetToDefaults();
+                BetterExplosionsOptions.ResetToDefaults();
                 return;
             }
 
             Manager.menu.centerPopUpText.StartNewDisplaySequence(
-                "Reset Explosives settings to defaults?",
+                "Reset Explosions settings to defaults?",
                 null,
                 menuInputCooldown: true,
                 fadeTime: 0f,
@@ -161,7 +161,7 @@ namespace BetterExplosivesClass
                         return;
                     }
 
-                    BetterExplosivesOptions.ResetToDefaults();
+                    BetterExplosionsOptions.ResetToDefaults();
                 },
                 options: new List<string> { "cancelDialogue", "yes" },
                 minWidth: 10f,

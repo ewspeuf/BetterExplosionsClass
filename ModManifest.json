@@ -1,8 +1,8 @@
 {
     "guid": "f4a8c1e97b234d509a6e3c8f1d2b7049",
-    "name": "BetterExplosivesClass",
+    "name": "BetterExplosionsClass",
     "version": "1.0.0",
-    "displayName": "Better Explosives Class",
+    "displayName": "Better Explosions Class",
     "skipSafetyChecks": false,
     "disableScripts": false,
     "accessesExtraAssemblies": true,
@@ -10,7 +10,7 @@
     "requiredOn": 0,
     "files": [
         {
-            "path": "Scripts/BetterExplosivesMod.cs",
+            "path": "Scripts/BetterExplosionsMod.cs",
             "guid": "1c8a4f2d9b0e47a18d5c3e6f7a9b0123"
         },
         {
@@ -34,11 +34,11 @@
             "guid": "6b3f9c7d4a5e4cf6d2ab8dbecf4a5678"
         },
         {
-            "path": "Scripts/UI/ExplosivesOptionBase.cs",
+            "path": "Scripts/UI/ExplosionsOptionBase.cs",
             "guid": "7c4a0d8e5b6f4d07e3bc9ecfd05b6789"
         },
         {
-            "path": "Scripts/UI/ExplosivesMenu.cs",
+            "path": "Scripts/UI/ExplosionsMenu.cs",
             "guid": "8d5b1e9f6c7a4e18f4cdafdae16c7890"
         }
     ],

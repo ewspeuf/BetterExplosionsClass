@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.Entities;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
     /// <summary>
     /// Tracks players temporarily granted GodModeCD for a single simulation tick so

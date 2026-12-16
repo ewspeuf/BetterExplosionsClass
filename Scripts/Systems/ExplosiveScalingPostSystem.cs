@@ -1,7 +1,7 @@
 using Unity.Entities;
 using Unity.NetCode;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
     /// <summary>
     /// Server-only cleanup system running immediately after vanilla ExplosionDamageSystem

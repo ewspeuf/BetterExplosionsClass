@@ -4,7 +4,7 @@ using System.Linq;
 using Newtonsoft.Json.Linq;
 using Xunit;
 
-namespace BetterExplosivesClass.Tests
+namespace BetterExplosionsClass.Tests
 {
     public class ManifestIntegrityTests
     {
@@ -17,7 +17,7 @@ namespace BetterExplosivesClass.Tests
             Assert.True(File.Exists(manifestPath));
 
             JObject json = JObject.Parse(File.ReadAllText(manifestPath));
-            Assert.Equal("BetterExplosivesClass", (string)json["name"]);
+            Assert.Equal("BetterExplosionsClass", (string)json["name"]);
             Assert.Equal(0, (int)json["requiredOn"]);
             Assert.False((bool)json["disableHarmonyPatching"]);
             Assert.False((bool)json["disableScripts"]);
@@ -35,8 +35,8 @@ namespace BetterExplosivesClass.Tests
                 .ToList();
 
             Assert.Equal(actual, listed);
-            Assert.Contains("Scripts/UI/ExplosivesMenu.cs", listed);
-            Assert.Contains("Scripts/UI/ExplosivesOptionBase.cs", listed);
+            Assert.Contains("Scripts/UI/ExplosionsMenu.cs", listed);
+            Assert.Contains("Scripts/UI/ExplosionsOptionBase.cs", listed);
             Assert.Contains("Scripts/Systems/ExplosiveScalingPreSystem.cs", listed);
             Assert.Contains("Scripts/Systems/ExplosiveScalingPostSystem.cs", listed);
         }

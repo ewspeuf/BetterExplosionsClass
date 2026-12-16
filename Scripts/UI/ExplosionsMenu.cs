@@ -7,19 +7,19 @@ using Unity.NetCode;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
-    internal static class ExplosivesMenu
+    internal static class ExplosionsMenu
     {
-        private const int EXPLOSIVES_MENU_ID = 19943;
-        private const string PUSH_BUTTON_OBJECT_NAME = "Go to Explosives settings";
-        private static readonly RadicalMenu.MenuType ExplosivesMenuType = (RadicalMenu.MenuType)EXPLOSIVES_MENU_ID;
+        private const int EXPLOSIONS_MENU_ID = 19943;
+        private const string PUSH_BUTTON_OBJECT_NAME = "Go to Explosions settings";
+        private static readonly RadicalMenu.MenuType ExplosionsMenuType = (RadicalMenu.MenuType)EXPLOSIONS_MENU_ID;
 
         private static readonly Dictionary<RadicalMenu.MenuType, RadicalMenu> MenusByType = new Dictionary<RadicalMenu.MenuType, RadicalMenu>();
-        private static readonly List<ExplosivesOptionBase> ActiveOptions = new List<ExplosivesOptionBase>();
+        private static readonly List<ExplosionsOptionBase> ActiveOptions = new List<ExplosionsOptionBase>();
 
-        private static RadicalOptionsMenu _explosivesMenu;
-        private static RadicalOptionsMenuOption_PushMenu _goToExplosivesButton;
+        private static RadicalOptionsMenu _explosionsMenu;
+        private static RadicalOptionsMenuOption_PushMenu _goToExplosionsButton;
         private static RadicalMenu _gameplayMenu;
         private static bool _subscribedToOptions;
 
@@ -53,7 +53,7 @@ namespace BetterExplosivesClass
 
         internal static void TryInitialize()
         {
-            if (_explosivesMenu != null && _goToExplosivesButton != null)
+            if (_explosionsMenu != null && _goToExplosionsButton != null)
             {
                 return;
             }
@@ -72,13 +72,13 @@ namespace BetterExplosivesClass
                 BuildMenu();
                 if (!_subscribedToOptions)
                 {
-                    BetterExplosivesOptions.OptionsChanged += RefreshAllOptions;
+                    BetterExplosionsOptions.OptionsChanged += RefreshAllOptions;
                     _subscribedToOptions = true;
                 }
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[{BetterExplosivesMod.MOD_NAME}] Failed to build Gameplay Settings menu: {ex}");
+                Debug.LogError($"[{BetterExplosionsMod.MOD_NAME}] Failed to build Gameplay Settings menu: {ex}");
             }
         }
 
@@ -86,28 +86,28 @@ namespace BetterExplosivesClass
         {
             if (_subscribedToOptions)
             {
-                BetterExplosivesOptions.OptionsChanged -= RefreshAllOptions;
+                BetterExplosionsOptions.OptionsChanged -= RefreshAllOptions;
                 _subscribedToOptions = false;
             }
 
             MenusByType.Clear();
             ActiveOptions.Clear();
 
-            if (_gameplayMenu != null && _goToExplosivesButton != null && _gameplayMenu.menuOptions != null)
+            if (_gameplayMenu != null && _goToExplosionsButton != null && _gameplayMenu.menuOptions != null)
             {
-                _gameplayMenu.menuOptions.Remove(_goToExplosivesButton);
+                _gameplayMenu.menuOptions.Remove(_goToExplosionsButton);
             }
 
-            if (_goToExplosivesButton != null)
+            if (_goToExplosionsButton != null)
             {
-                Object.Destroy(_goToExplosivesButton.gameObject);
-                _goToExplosivesButton = null;
+                Object.Destroy(_goToExplosionsButton.gameObject);
+                _goToExplosionsButton = null;
             }
 
-            if (_explosivesMenu != null)
+            if (_explosionsMenu != null)
             {
-                Object.Destroy(_explosivesMenu.gameObject);
-                _explosivesMenu = null;
+                Object.Destroy(_explosionsMenu.gameObject);
+                _explosionsMenu = null;
             }
 
             _gameplayMenu = null;
@@ -136,7 +136,7 @@ namespace BetterExplosivesClass
 
             if (gameplayScroll == null)
             {
-                Debug.LogWarning($"[{BetterExplosivesMod.MOD_NAME}] Could not find Options/Scroll in Gameplay Settings.");
+                Debug.LogWarning($"[{BetterExplosionsMod.MOD_NAME}] Could not find Options/Scroll in Gameplay Settings.");
                 return;
             }
 
@@ -162,36 +162,36 @@ namespace BetterExplosivesClass
 
             if (pushTemplate == null || toggleTemplate == null)
             {
-                Debug.LogWarning($"[{BetterExplosivesMod.MOD_NAME}] Missing UI templates (push={pushTemplate != null}, toggle={toggleTemplate != null}).");
+                Debug.LogWarning($"[{BetterExplosionsMod.MOD_NAME}] Missing UI templates (push={pushTemplate != null}, toggle={toggleTemplate != null}).");
                 return;
             }
 
             GameObject menuObj = Object.Instantiate(Manager.menu.uiOptionsMenuPrefab, uiRoot);
-            menuObj.name = "ExplosivesOptionsMenu";
-            _explosivesMenu = menuObj.GetComponent<RadicalOptionsMenu>();
-            if (_explosivesMenu == null)
+            menuObj.name = "ExplosionsOptionsMenu";
+            _explosionsMenu = menuObj.GetComponent<RadicalOptionsMenu>();
+            if (_explosionsMenu == null)
             {
                 Object.Destroy(menuObj);
                 return;
             }
 
-            _explosivesMenu.gameObject.SetActive(false);
-            _explosivesMenu.writeSettings = false;
+            _explosionsMenu.gameObject.SetActive(false);
+            _explosionsMenu.writeSettings = false;
 
-            SetStaticText(_explosivesMenu.transform.Find("Title/Title bigtext"), "Explosives Settings");
-            SetStaticText(_explosivesMenu.transform.Find("Title/Title bigtext shadow"), "Explosives Settings");
+            SetStaticText(_explosionsMenu.transform.Find("Title/Title bigtext"), "Explosions Settings");
+            SetStaticText(_explosionsMenu.transform.Find("Title/Title bigtext shadow"), "Explosions Settings");
 
-            Transform modMenuScroll = _explosivesMenu.transform.Find("Options/Scroll");
+            Transform modMenuScroll = _explosionsMenu.transform.Find("Options/Scroll");
             if (modMenuScroll == null)
             {
                 Object.Destroy(menuObj);
-                _explosivesMenu = null;
+                _explosionsMenu = null;
                 return;
             }
 
-            if (_explosivesMenu.menuOptions != null)
+            if (_explosionsMenu.menuOptions != null)
             {
-                _explosivesMenu.menuOptions.Clear();
+                _explosionsMenu.menuOptions.Clear();
             }
 
             for (int i = modMenuScroll.childCount - 1; i >= 0; i--)
@@ -205,32 +205,32 @@ namespace BetterExplosivesClass
                 modMenuScroll,
                 toggleTemplate,
                 "Self-Damage",
-                () => BetterExplosivesOptions.SelfDamage,
-                v => BetterExplosivesOptions.SelfDamage = v,
+                () => BetterExplosionsOptions.SelfDamage,
+                v => BetterExplosionsOptions.SelfDamage = v,
                 CanEditCurrentSession);
 
             AddResetOption(modMenuScroll, pushTemplate, CanEditCurrentSession);
 
-            // Add the "Explosives" button into Settings -> Gameplay Settings.
+            // Add the "Explosions" button into Settings -> Gameplay Settings.
             GameObject buttonObj = Object.Instantiate(pushTemplate.gameObject, gameplayScroll);
             buttonObj.name = PUSH_BUTTON_OBJECT_NAME;
-            _goToExplosivesButton = buttonObj.GetComponent<RadicalOptionsMenuOption_PushMenu>();
-            if (_goToExplosivesButton == null)
+            _goToExplosionsButton = buttonObj.GetComponent<RadicalOptionsMenuOption_PushMenu>();
+            if (_goToExplosionsButton == null)
             {
                 Object.Destroy(buttonObj);
                 Object.Destroy(menuObj);
-                _explosivesMenu = null;
+                _explosionsMenu = null;
                 return;
             }
 
-            _goToExplosivesButton.menuToPush = ExplosivesMenuType;
-            _goToExplosivesButton.activeInSPStage = true;
-            _goToExplosivesButton.activeInTitle = true;
-            _goToExplosivesButton.activeInDebugOnly = false;
-            _goToExplosivesButton.forceDeactive = false;
-            _goToExplosivesButton.canBeActivated = true;
-            _goToExplosivesButton.SetParentMenu(_gameplayMenu);
-            SetStaticText(_goToExplosivesButton.labelText, "Explosives");
+            _goToExplosionsButton.menuToPush = ExplosionsMenuType;
+            _goToExplosionsButton.activeInSPStage = true;
+            _goToExplosionsButton.activeInTitle = true;
+            _goToExplosionsButton.activeInDebugOnly = false;
+            _goToExplosionsButton.forceDeactive = false;
+            _goToExplosionsButton.canBeActivated = true;
+            _goToExplosionsButton.SetParentMenu(_gameplayMenu);
+            SetStaticText(_goToExplosionsButton.labelText, "Explosions");
 
             if (_gameplayMenu.menuOptions != null && _gameplayMenu.menuOptions.Count > 0)
             {
@@ -238,8 +238,8 @@ namespace BetterExplosivesClass
                 _gameplayMenu.GetComponentsInChildren<RadicalMenuOption>(true, _gameplayMenu.menuOptions);
             }
 
-            MenusByType[ExplosivesMenuType] = _explosivesMenu;
-            Debug.Log($"[{BetterExplosivesMod.MOD_NAME}] Added Explosives menu to Gameplay Settings.");
+            MenusByType[ExplosionsMenuType] = _explosionsMenu;
+            Debug.Log($"[{BetterExplosionsMod.MOD_NAME}] Added Explosions menu to Gameplay Settings.");
         }
 
         private static RadicalMenuOption FindPushButtonTemplate()
@@ -295,7 +295,7 @@ namespace BetterExplosivesClass
             string label,
             bool isOnOffToggle,
             float extraSpacing = 0f)
-            where T : ExplosivesOptionBase
+            where T : ExplosionsOptionBase
         {
             GameObject obj = Object.Instantiate(template.gameObject, parentScroll);
             obj.name = objectName;
@@ -326,7 +326,7 @@ namespace BetterExplosivesClass
             newOpt.canBeActivated = true;
             newOpt.isOnOffToggle = isOnOffToggle;
             newOpt.extraVerticalSpacing = extraSpacing;
-            newOpt.SetParentMenu(_explosivesMenu);
+            newOpt.SetParentMenu(_explosionsMenu);
 
             PugTextEffectMenuOption[] effects = obj.GetComponentsInChildren<PugTextEffectMenuOption>(true);
             if (effects != null)
@@ -342,9 +342,9 @@ namespace BetterExplosivesClass
 
             SetStaticText(newOpt.labelText, label);
 
-            if (_explosivesMenu.menuOptions != null)
+            if (_explosionsMenu.menuOptions != null)
             {
-                _explosivesMenu.menuOptions.Add(newOpt);
+                _explosionsMenu.menuOptions.Add(newOpt);
             }
 
             ActiveOptions.Add(newOpt);
@@ -353,13 +353,13 @@ namespace BetterExplosivesClass
 
         private static void AddToggleOption(Transform scroll, RadicalMenuOption template, string label, Func<bool> getter, Action<bool> setter, Func<bool> canEdit)
         {
-            ExplosivesToggleOption opt = CreateClonedOption<ExplosivesToggleOption>(scroll, template, "Explosives_" + label, label, isOnOffToggle: true);
+            ExplosionsToggleOption opt = CreateClonedOption<ExplosionsToggleOption>(scroll, template, "Explosions_" + label, label, isOnOffToggle: true);
             opt.Configure(getter, setter, canEdit);
         }
 
         private static void AddResetOption(Transform scroll, RadicalMenuOption pushTemplate, Func<bool> canEdit)
         {
-            ExplosivesResetOption opt = CreateClonedOption<ExplosivesResetOption>(scroll, pushTemplate, "Explosives_ResetToDefaults", "Reset to Defaults", isOnOffToggle: false, extraSpacing: 0.4f);
+            ExplosionsResetOption opt = CreateClonedOption<ExplosionsResetOption>(scroll, pushTemplate, "Explosions_ResetToDefaults", "Reset to Defaults", isOnOffToggle: false, extraSpacing: 0.4f);
             opt.Configure(canEdit);
         }
 
@@ -384,20 +384,20 @@ namespace BetterExplosivesClass
     }
 
     [HarmonyPatch]
-    internal static class ExplosivesMenuPatches
+    internal static class ExplosionsMenuPatches
     {
         [HarmonyPatch(typeof(MenuManager), "Init")]
         [HarmonyPostfix]
         private static void MenuManagerInitPostfix()
         {
-            ExplosivesMenu.TryInitialize();
+            ExplosionsMenu.TryInitialize();
         }
 
         [HarmonyPatch(typeof(RadicalMenu), "TypeToMenu")]
         [HarmonyPrefix]
         private static bool RadicalMenuTypeToMenuPrefix(RadicalMenu.MenuType type, ref RadicalMenu __result)
         {
-            if (!ExplosivesMenu.TryResolveMenu(type, out RadicalMenu menu))
+            if (!ExplosionsMenu.TryResolveMenu(type, out RadicalMenu menu))
             {
                 return true;
             }

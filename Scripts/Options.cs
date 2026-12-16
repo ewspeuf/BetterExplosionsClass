@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 using PugMod;
 using UnityEngine;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
     internal interface IOptionsStorage
     {
@@ -15,10 +15,10 @@ namespace BetterExplosivesClass
         void CreateDirectory(string path);
     }
 
-    internal static class BetterExplosivesOptions
+    internal static class BetterExplosionsOptions
     {
-        internal const string FILE_PATH = BetterExplosivesMod.MOD_NAME + "/Options.json";
-        internal const string BACKUP_FILE_PATH = BetterExplosivesMod.MOD_NAME + "/Options.json.bak";
+        internal const string FILE_PATH = BetterExplosionsMod.MOD_NAME + "/Options.json";
+        internal const string BACKUP_FILE_PATH = BetterExplosionsMod.MOD_NAME + "/Options.json.bak";
 
         private static readonly IOptionsStorage DefaultStorage = new ConfigFilesystemStorage();
         private static IOptionsStorage _activeStorage = DefaultStorage;
@@ -72,7 +72,7 @@ namespace BetterExplosivesClass
             }
             catch (Exception ex)
             {
-                SafeLogWarning($"[{BetterExplosivesMod.MOD_NAME}] Failed to load Options.json, backing up to Options.json.bak and using defaults: {ex.Message}");
+                SafeLogWarning($"[{BetterExplosionsMod.MOD_NAME}] Failed to load Options.json, backing up to Options.json.bak and using defaults: {ex.Message}");
                 if (rawBytes != null && rawBytes.Length > 0)
                 {
                     TryWriteBackup(_activeStorage, rawBytes);
@@ -100,9 +100,9 @@ namespace BetterExplosivesClass
             IOptionsStorage target = storage ?? _activeStorage ?? DefaultStorage;
             try
             {
-                if (!target.DirectoryExists(BetterExplosivesMod.MOD_NAME))
+                if (!target.DirectoryExists(BetterExplosionsMod.MOD_NAME))
                 {
-                    target.CreateDirectory(BetterExplosivesMod.MOD_NAME);
+                    target.CreateDirectory(BetterExplosionsMod.MOD_NAME);
                 }
 
                 string json = JsonConvert.SerializeObject(_data, Formatting.Indented);
@@ -110,7 +110,7 @@ namespace BetterExplosivesClass
             }
             catch (Exception ex)
             {
-                SafeLogWarning($"[{BetterExplosivesMod.MOD_NAME}] Failed to save Options.json: {ex.Message}");
+                SafeLogWarning($"[{BetterExplosionsMod.MOD_NAME}] Failed to save Options.json: {ex.Message}");
             }
         }
 
@@ -118,16 +118,16 @@ namespace BetterExplosivesClass
         {
             try
             {
-                if (!target.DirectoryExists(BetterExplosivesMod.MOD_NAME))
+                if (!target.DirectoryExists(BetterExplosionsMod.MOD_NAME))
                 {
-                    target.CreateDirectory(BetterExplosivesMod.MOD_NAME);
+                    target.CreateDirectory(BetterExplosionsMod.MOD_NAME);
                 }
 
                 target.Write(BACKUP_FILE_PATH, rawBytes);
             }
             catch (Exception backupEx)
             {
-                SafeLogWarning($"[{BetterExplosivesMod.MOD_NAME}] Failed to back up Options.json: {backupEx.Message}");
+                SafeLogWarning($"[{BetterExplosionsMod.MOD_NAME}] Failed to back up Options.json: {backupEx.Message}");
             }
         }
 

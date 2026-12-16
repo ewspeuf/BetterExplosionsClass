@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using PlayerState;
 using Unity.Entities;
 
-namespace BetterExplosivesClass
+namespace BetterExplosionsClass
 {
     /// <summary>
     /// Pure additive damage math, allowlisted ConditionEffect copying, and
