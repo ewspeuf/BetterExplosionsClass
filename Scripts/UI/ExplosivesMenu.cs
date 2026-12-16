@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using PugMod;
+using Unity.Entities;
+using Unity.NetCode;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -24,6 +26,29 @@ namespace BetterExplosivesClass
         internal static bool TryResolveMenu(RadicalMenu.MenuType type, out RadicalMenu menu)
         {
             return MenusByType.TryGetValue(type, out menu) && menu != null;
+        }
+
+        internal static bool CanEditSettings(bool inGame, bool hasLocalServer)
+        {
+            return !inGame || hasLocalServer;
+        }
+
+        internal static bool CanEditCurrentSession()
+        {
+            bool inGame = Manager.sceneHandler != null && Manager.sceneHandler.isInGame;
+            bool hasLocalServer = false;
+            var worlds = World.All;
+            for (int i = 0; i < worlds.Count; i++)
+            {
+                World w = worlds[i];
+                if (w != null && w.IsCreated && w.IsServer())
+                {
+                    hasLocalServer = true;
+                    break;
+                }
+            }
+
+            return CanEditSettings(inGame, hasLocalServer);
         }
 
         internal static void TryInitialize()
@@ -181,9 +206,10 @@ namespace BetterExplosivesClass
                 toggleTemplate,
                 "Self-Damage",
                 () => BetterExplosivesOptions.SelfDamage,
-                v => BetterExplosivesOptions.SelfDamage = v);
+                v => BetterExplosivesOptions.SelfDamage = v,
+                CanEditCurrentSession);
 
-            AddResetOption(modMenuScroll, pushTemplate);
+            AddResetOption(modMenuScroll, pushTemplate, CanEditCurrentSession);
 
             // Add the "Explosives" button into Settings -> Gameplay Settings.
             GameObject buttonObj = Object.Instantiate(pushTemplate.gameObject, gameplayScroll);
@@ -325,15 +351,16 @@ namespace BetterExplosivesClass
             return newOpt;
         }
 
-        private static void AddToggleOption(Transform scroll, RadicalMenuOption template, string label, Func<bool> getter, Action<bool> setter)
+        private static void AddToggleOption(Transform scroll, RadicalMenuOption template, string label, Func<bool> getter, Action<bool> setter, Func<bool> canEdit)
         {
             ExplosivesToggleOption opt = CreateClonedOption<ExplosivesToggleOption>(scroll, template, "Explosives_" + label, label, isOnOffToggle: true);
-            opt.Configure(getter, setter);
+            opt.Configure(getter, setter, canEdit);
         }
 
-        private static void AddResetOption(Transform scroll, RadicalMenuOption pushTemplate)
+        private static void AddResetOption(Transform scroll, RadicalMenuOption pushTemplate, Func<bool> canEdit)
         {
-            CreateClonedOption<ExplosivesResetOption>(scroll, pushTemplate, "Explosives_ResetToDefaults", "Reset to Defaults", isOnOffToggle: false, extraSpacing: 0.4f);
+            ExplosivesResetOption opt = CreateClonedOption<ExplosivesResetOption>(scroll, pushTemplate, "Explosives_ResetToDefaults", "Reset to Defaults", isOnOffToggle: false, extraSpacing: 0.4f);
+            opt.Configure(canEdit);
         }
 
         private static void SetStaticText(Transform target, string text)

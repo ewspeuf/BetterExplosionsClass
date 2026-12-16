@@ -32,7 +32,7 @@ namespace BetterExplosivesClass
 
         public bool CanBeUnloaded()
         {
-            return true;
+            return false;
         }
 
         public void Update()
