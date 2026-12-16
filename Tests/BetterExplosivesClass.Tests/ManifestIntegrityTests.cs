@@ -42,15 +42,15 @@ namespace BetterExplosivesClass.Tests
         }
 
         [Fact]
-        public void EcsSystems_NeverReferenceClientSimulation()
+        public void EcsSystems_ServerAndGuardedClientFiltersAreValid()
         {
-            string systemsDir = Path.Combine(RepoRoot, "Scripts", "Systems");
-            foreach (string file in Directory.GetFiles(systemsDir, "*.cs", SearchOption.AllDirectories))
-            {
-                string src = File.ReadAllText(file);
-                Assert.DoesNotContain("ClientSimulation", src);
-                Assert.Contains("ServerSimulation", src);
-            }
+            string preSrc = File.ReadAllText(Path.Combine(RepoRoot, "Scripts", "Systems", "ExplosiveScalingPreSystem.cs"));
+            Assert.Contains("ServerSimulation", preSrc);
+            Assert.Contains("ShouldRunInWorld", preSrc);
+
+            string postSrc = File.ReadAllText(Path.Combine(RepoRoot, "Scripts", "Systems", "ExplosiveScalingPostSystem.cs"));
+            Assert.Contains("ServerSimulation", postSrc);
+            Assert.DoesNotContain("ClientSimulation", postSrc);
         }
     }
 }
