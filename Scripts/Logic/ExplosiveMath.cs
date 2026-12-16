@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PlayerState;
 using Unity.Entities;
 
 namespace BetterExplosivesClass
@@ -108,6 +109,11 @@ namespace BetterExplosivesClass
                     explosionEffects[idx] = entry;
                 }
             }
+        }
+
+        internal static bool IsTargetablePlayerState(PlayerStateCD state)
+        {
+            return !PlayerController.IsDyingOrDead(state) && !state.HasAnyState(PlayerStateEnum.NoClip);
         }
 
         internal static bool IsWithinShieldRange(float ax, float az, float bx, float bz, float explosionRadius)

@@ -18,13 +18,16 @@ namespace BetterExplosivesClass
     {
         private Func<bool> _getter;
         private Action<bool> _setter;
+        private Func<bool> _canEdit;
         private bool _hasLast;
         private bool _lastValue;
+        private bool _lastCanEdit;
 
-        internal void Configure(Func<bool> getter, Action<bool> setter)
+        internal void Configure(Func<bool> getter, Action<bool> setter, Func<bool> canEdit = null)
         {
             _getter = getter;
             _setter = setter;
+            _canEdit = canEdit;
             RefreshValueText();
         }
 
@@ -65,7 +68,8 @@ namespace BetterExplosivesClass
             }
 
             bool current = _getter();
-            if (!_hasLast || _lastValue != current)
+            bool editable = _canEdit == null || _canEdit();
+            if (!_hasLast || _lastValue != current || _lastCanEdit != editable)
             {
                 RefreshValueText();
             }
@@ -74,6 +78,11 @@ namespace BetterExplosivesClass
         private void Toggle()
         {
             if (_getter == null || _setter == null)
+            {
+                return;
+            }
+
+            if (_canEdit != null && !_canEdit())
             {
                 return;
             }
@@ -90,8 +99,17 @@ namespace BetterExplosivesClass
             }
 
             bool val = _getter();
+            bool editable = _canEdit == null || _canEdit();
             _lastValue = val;
+            _lastCanEdit = editable;
             _hasLast = true;
+            if (!editable)
+            {
+                valueText.localize = false;
+                valueText.Render("Host Only", false, true, true);
+                return;
+            }
+
             valueText.localize = true;
             valueText.Render(val ? "on" : "off", false, true, true);
         }
@@ -99,6 +117,13 @@ namespace BetterExplosivesClass
 
     internal sealed class ExplosivesResetOption : ExplosivesOptionBase
     {
+        private Func<bool> _canEdit;
+
+        internal void Configure(Func<bool> canEdit)
+        {
+            _canEdit = canEdit;
+        }
+
         public override void RefreshValueText()
         {
         }
@@ -106,6 +131,11 @@ namespace BetterExplosivesClass
         public override void OnActivated()
         {
             base.OnActivated();
+
+            if (_canEdit != null && !_canEdit())
+            {
+                return;
+            }
 
             if (Manager.menu == null || Manager.menu.centerPopUpText == null)
             {

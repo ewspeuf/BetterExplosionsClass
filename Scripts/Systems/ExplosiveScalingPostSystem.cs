@@ -10,6 +10,8 @@ namespace BetterExplosivesClass
     [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
     [UpdateInGroup(typeof(PredictedSimulationSystemGroup))]
     [UpdateAfter(typeof(ExplosionDamageSystem))]
+    [UpdateBefore(typeof(TileDamageSystem))]
+    [UpdateBefore(typeof(UpdateHealthSystemGroup))]
     public partial class ExplosiveScalingPostSystem : SystemBase
     {
         protected override void OnDestroy()

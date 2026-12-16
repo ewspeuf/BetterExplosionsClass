@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PlayerState;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -16,6 +17,8 @@ namespace BetterExplosivesClass
     /// </summary>
     [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
     [UpdateInGroup(typeof(PredictedSimulationSystemGroup))]
+    [UpdateAfter(typeof(AttackPlayerSystem))]
+    [UpdateAfter(typeof(PlayerAttackSystem))]
     [UpdateBefore(typeof(ExplosionDamageSystem))]
     public partial class ExplosiveScalingPreSystem : SystemBase
     {
@@ -51,12 +54,16 @@ namespace BetterExplosivesClass
             _explosionQuery = GetEntityQuery(
                 ComponentType.ReadWrite<ExplosionCD>(),
                 ComponentType.ReadOnly<OwnerReferenceCD>(),
-                ComponentType.ReadOnly<LocalTransform>());
+                ComponentType.ReadOnly<LocalTransform>(),
+                ComponentType.ReadOnly<Simulate>(),
+                ComponentType.Exclude<EntityDestroyedCD>());
 
             _playerQuery = GetEntityQuery(
                 ComponentType.ReadOnly<PlayerGhost>(),
                 ComponentType.ReadOnly<LocalTransform>(),
-                ComponentType.ReadOnly<FactionCD>());
+                ComponentType.ReadOnly<FactionCD>(),
+                ComponentType.ReadOnly<PlayerStateCD>(),
+                ComponentType.Exclude<EntityDestroyedCD>());
 
             _networkTimeQuery = GetEntityQuery(ComponentType.ReadOnly<NetworkTime>());
             _worldInfoQuery = GetEntityQuery(ComponentType.ReadOnly<WorldInfoCD>());
@@ -179,9 +186,15 @@ namespace BetterExplosivesClass
             using (NativeArray<Entity> playerEntities = _playerQuery.ToEntityArray(Allocator.Temp))
             using (NativeArray<LocalTransform> playerTransforms = _playerQuery.ToComponentDataArray<LocalTransform>(Allocator.Temp))
             using (NativeArray<FactionCD> playerFactions = _playerQuery.ToComponentDataArray<FactionCD>(Allocator.Temp))
+            using (NativeArray<PlayerStateCD> playerStates = _playerQuery.ToComponentDataArray<PlayerStateCD>(Allocator.Temp))
             {
                 for (int i = 0; i < playerEntities.Length; i++)
                 {
+                    if (!ExplosiveMath.IsTargetablePlayerState(playerStates[i]))
+                    {
+                        continue;
+                    }
+
                     _livingPlayers.Add(new LivingPlayer
                     {
                         Entity = playerEntities[i],
