@@ -1,57 +1,32 @@
 # Better Explosives Class
 
-A standalone, server-side **Core Keeper** mod that makes the Explosives class scale cleanly alongside Melee, Ranged, and Magic while respecting vanilla mechanics and allowing unmodded (vanilla) clients to join freely.
+A standalone server-side mod for Core Keeper that fixes the Explosives class so player explosions scale like other combat classes while keeping vanilla clients compatible.
 
-## What It Fixes
+## What It Changes
 
-In vanilla Core Keeper, explosions run with the explosion entity—not the player—as the attacker, so player explosions miss out on universal buffs, conditional damage amplification, and critical hits.
-
-**BetterExplosivesClass** injects an explicit allowlist of Explosives-valid stats onto ready player-owned explosions (`cameFromExplosive == true` — explosive weapons, thrown grenades, player-placed bombs, and explosive perks) right before vanilla `ExplosionDamageSystem` executes:
-
-- **Universal damage buffs (`AllDamage`):** Food and potions (e.g., Tornis Kingfish) scale **additively** with `ExplosivesDamage` (`1 + Explosives% + All%`), matching Melee, Ranged, and Magic.
-- **Critical hits:** Explosions can now crit using your `CritChance`, `CriticalDamagePercentage`, and `CritDamageAgainstBurning`.
-- **State-effect & conditional damage bonuses:** `DamagePercentageAgainstBosses`, `DamageAgainstPoisoned` (e.g., Potent Poison), `DamageAgainstBurning` (e.g., Smithing Glove), `DamageAgainstStunned`, `DamageBasedOnTargetRemainingHealth`, and `ChanceToDealTripleDamage` (without double-rolling).
-- **Zero class leakage:** Explosions stay strictly Explosives-only (never receiving Melee/Range/Magic damage, Thunder Beam on Crit, or generic on-hit procs). Direct ranged hits from mortars stay untouched vanilla Ranger damage.
-- **Configurable Self-Damage & Friendly Fire:** Toggle `Self-Damage` (`On`/`Off`, default `On`). When world Friendly Fire (PvP) is disabled, your explosions deal zero damage to teammates; when Friendly Fire is enabled, teammates follow Core Keeper's PvP rules.
-- **Vanilla stays vanilla:** Enemy, trap, and environmental explosions, non-Explosives condition procs (`OilCombust`, `AmassThenReciprocate`, `SpawnConditionDeathExplosion`), and player-spawned napalm puddles stay 100% vanilla.
+- Player explosions from explosive weapons, thrown grenades, and placed bombs can now deal critical hits.
+- Universal damage buffs from food, potions, and gear (such as Tornis Kingfish) apply additively alongside Explosives damage, matching Melee, Ranged, and Magic.
+- State-effect and conditional damage bonuses apply (damage against bosses, poisoned, burning, stunned, and remaining health targets).
+- Explosions stay strictly Explosives-only and do not inherit Melee, Ranged, or Magic damage or unrelated on-hit procs.
+- Mortar direct projectile hits stay vanilla Ranged damage.
+- Enemy, trap, environmental, napalm, and non-explosive proc explosions stay vanilla.
+- Self-damage can be turned on or off, and teammate damage respects the world Friendly Fire (PvP) setting.
+- Vanilla clients can join modded hosts and dedicated servers without installing the mod.
 
 ## Installation
 
-### Single-Player / Peer-to-Peer Host
-1. Copy the `BetterExplosivesClass` folder (containing `ModManifest.json` and `Scripts/`) into:
-   `<Core Keeper>\CoreKeeper_Data\StreamingAssets\Mods\BetterExplosivesClass\`
-2. Vanilla clients can join your hosted world without installing this mod (`requiredOn: 0`).
+### Single-Player / Host
+1. Download or copy the BetterExplosivesClass folder (ModManifest.json and Scripts).
+2. Place it into: <Core Keeper>\CoreKeeper_Data\StreamingAssets\Mods\BetterExplosivesClass\
 
 ### Dedicated Server
-1. Copy `BetterExplosivesClass` (`ModManifest.json` and `Scripts/`) into:
-   `<Core Keeper Server>\CoreKeeperServer_Data\StreamingAssets\Mods\BetterExplosivesClass\`
-2. Vanilla clients can connect freely with no client mod required.
+1. Place the BetterExplosivesClass folder into: <Core Keeper Server>\CoreKeeperServer_Data\StreamingAssets\Mods\BetterExplosivesClass\
 
 ## Configuration
 
-- **In-Game (Single-Player / Host):** Open **Settings → Gameplay Settings → Explosives** to toggle **Self-Damage** or **Reset to Defaults**.
-- **Config File (Host & Dedicated Server):** `BetterExplosivesClass/Options.json` in Core Keeper's mod config directory:
-  ```json
-  {
-    "SelfDamage": true
-  }
-  ```
+- In-Game (Single-Player / Host): Settings -> Gameplay Settings -> Explosives
+- Config File: BetterExplosivesClass/Options.json (inside Core Keeper's mod config directory, default SelfDamage is true)
 
-## In-Game Verification Matrix
-
-| Scenario | Expected Behavior |
-|---|---|
-| Explosive weapons (`HandMortar`, `Burnzooka`, `ScarabMortar`, etc.), grenades, placed bombs | Scale additively with `ExplosivesDamage` + `AllDamage` (e.g., Tornis Kingfish); benefit from Potent Poison, Smithing Glove, boss damage, and crits; grant Explosives skill XP and Multiboom |
-| Mortar direct ranged hit | Remains untouched vanilla Ranger damage (does not receive `ExplosivesDamage`) |
-| Melee/Range/Magic gear & Thunder Beam on Crit | Zero leakage into explosion hits |
-| `Settings → Gameplay Settings → Explosives` | Toggles `Self-Damage` live and persists to `Options.json`; `Reset to Defaults` restores `SelfDamage: true` |
-| `Self-Damage: Off`, Friendly Fire Off | Zero damage to self and teammates; full damage to enemies |
-| `Self-Damage: Off`, Friendly Fire On | Zero damage to self; damages opposing PvP players |
-| `Self-Damage: On`, Friendly Fire Off | Damages self; zero damage to teammates |
-| `Self-Damage: On`, Friendly Fire On | Damages self and opposing PvP players |
-| Enemy / trap / environmental explosions, napalm, condition procs (`OilCombust`, etc.) | 100% vanilla behavior |
-| Vanilla client joining modded host / dedicated server | Connects without error; server applies authoritative buffed/critting explosion damage |
-
-## License 
+## License
 
 [MIT](LICENSE)
