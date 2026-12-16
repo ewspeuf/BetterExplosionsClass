@@ -52,6 +52,6 @@ In vanilla Core Keeper, explosions run with the explosion entity—not the playe
 | Enemy / trap / environmental explosions, napalm, condition procs (`OilCombust`, etc.) | 100% vanilla behavior |
 | Vanilla client joining modded host / dedicated server | Connects without error; server applies authoritative buffed/critting explosion damage |
 
-## License
+## License 
 
 [MIT](LICENSE)
