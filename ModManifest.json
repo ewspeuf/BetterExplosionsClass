@@ -8,6 +8,39 @@
     "accessesExtraAssemblies": true,
     "disableHarmonyPatching": false,
     "requiredOn": 0,
-    "files": [],
+    "files": [
+        {
+            "path": "Scripts/BetterExplosivesMod.cs",
+            "guid": "1c8a4f2d9b0e47a18d5c3e6f7a9b0123"
+        },
+        {
+            "path": "Scripts/Options.cs",
+            "guid": "2d9b5e3f0c1a48b29e6d4f7a8b0c1234"
+        },
+        {
+            "path": "Scripts/Logic/ExplosiveMath.cs",
+            "guid": "3e0c6f4a1d2b49c3af7e5a8b9c1d2345"
+        },
+        {
+            "path": "Scripts/Logic/ShieldedPlayersTracker.cs",
+            "guid": "4f1d7a5b2e3c4ad4b08f6b9cad2e3456"
+        },
+        {
+            "path": "Scripts/Systems/ExplosiveScalingPreSystem.cs",
+            "guid": "5a2e8b6c3f4d4be5c19a7cadbe3f4567"
+        },
+        {
+            "path": "Scripts/Systems/ExplosiveScalingPostSystem.cs",
+            "guid": "6b3f9c7d4a5e4cf6d2ab8dbecf4a5678"
+        },
+        {
+            "path": "Scripts/UI/ExplosivesOptionBase.cs",
+            "guid": "7c4a0d8e5b6f4d07e3bc9ecfd05b6789"
+        },
+        {
+            "path": "Scripts/UI/ExplosivesMenu.cs",
+            "guid": "8d5b1e9f6c7a4e18f4cdafdae16c7890"
+        }
+    ],
     "dependencies": []
 }
