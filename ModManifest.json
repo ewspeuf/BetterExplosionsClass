@@ -1,0 +1,13 @@
+{
+    "guid": "f4a8c1e97b234d509a6e3c8f1d2b7049",
+    "name": "BetterExplosivesClass",
+    "version": "1.0.0",
+    "displayName": "Better Explosives Class",
+    "skipSafetyChecks": false,
+    "disableScripts": false,
+    "accessesExtraAssemblies": true,
+    "disableHarmonyPatching": false,
+    "requiredOn": 0,
+    "files": [],
+    "dependencies": []
+}
