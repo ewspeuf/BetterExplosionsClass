@@ -111,6 +111,11 @@ namespace BetterExplosivesClass
             }
         }
 
+        internal static bool ShouldRunInWorld(bool isServerWorld, bool hasLocalServerWorld)
+        {
+            return isServerWorld || hasLocalServerWorld;
+        }
+
         internal static bool IsTargetablePlayerState(PlayerStateCD state)
         {
             return !PlayerController.IsDyingOrDead(state) && !state.HasAnyState(PlayerStateEnum.NoClip);

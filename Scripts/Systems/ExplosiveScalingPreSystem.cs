@@ -11,11 +11,13 @@ using UnityEngine;
 namespace BetterExplosivesClass
 {
     /// <summary>
-    /// Server-only system running right before vanilla ExplosionDamageSystem.
+    /// Runs right before vanilla ExplosionDamageSystem on ServerSimulation (authoritative)
+    /// and on ClientSimulation only when a local server is active (single-player / P2P host)
+    /// so predicted damage/crit numbers match server hits cleanly without double numbers.
     /// Injects allowlisted Explosives-valid stats onto ready player-owned explosions
     /// (cameFromExplosive == true) and enforces Self-Damage + world Friendly Fire rules.
     /// </summary>
-    [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
+    [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation | WorldSystemFilterFlags.ClientSimulation)]
     [UpdateInGroup(typeof(PredictedSimulationSystemGroup))]
     [UpdateAfter(typeof(AttackPlayerSystem))]
     [UpdateAfter(typeof(PlayerAttackSystem))]
@@ -78,6 +80,12 @@ namespace BetterExplosivesClass
 
         protected override void OnUpdate()
         {
+            bool isServerWorld = World.IsServer();
+            if (!ExplosiveMath.ShouldRunInWorld(isServerWorld, HasLocalServerWorld()))
+            {
+                return;
+            }
+
             if (_explosionQuery.IsEmptyIgnoreFilter || !_networkTimeQuery.TryGetSingleton<NetworkTime>(out NetworkTime networkTime))
             {
                 return;
@@ -85,7 +93,7 @@ namespace BetterExplosivesClass
 
             try
             {
-                ProcessReadyExplosions(networkTime.ServerTick);
+                ProcessReadyExplosions(networkTime.ServerTick, isServerWorld);
             }
             catch (Exception ex)
             {
@@ -96,7 +104,22 @@ namespace BetterExplosivesClass
             }
         }
 
-        private void ProcessReadyExplosions(NetworkTick currentTick)
+        private static bool HasLocalServerWorld()
+        {
+            var worlds = World.All;
+            for (int i = 0; i < worlds.Count; i++)
+            {
+                World w = worlds[i];
+                if (w != null && w.IsCreated && w.IsServer())
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void ProcessReadyExplosions(NetworkTick currentTick, bool isServerWorld)
         {
             _candidates.Clear();
 
@@ -143,7 +166,7 @@ namespace BetterExplosivesClass
             WorldInfoCD worldInfo = _worldInfoQuery.TryGetSingleton<WorldInfoCD>(out WorldInfoCD wi) ? wi : default;
 
             bool[] staggerFlags = null;
-            if (selfDamage)
+            if (isServerWorld && selfDamage)
             {
                 CollectLivingPlayers();
                 if (_candidates.Count > 1 && _livingPlayers.Count > 0)
@@ -152,7 +175,7 @@ namespace BetterExplosivesClass
                 }
             }
 
-            ShieldedPlayersTracker<Entity> tracker = ServerShieldState.GetOrCreate(World);
+            ShieldedPlayersTracker<Entity> tracker = isServerWorld ? ServerShieldState.GetOrCreate(World) : null;
 
             for (int i = 0; i < _candidates.Count; i++)
             {
@@ -171,7 +194,7 @@ namespace BetterExplosivesClass
                 }
 
                 InjectAllowlistedEffects(cand.Owner, cand.Entity);
-                ApplySelfDamageAndFriendlyFire(cand, selfDamage, worldInfo, tracker);
+                ApplySelfDamageAndFriendlyFire(cand, selfDamage, isServerWorld, worldInfo, tracker);
             }
         }
 
@@ -291,6 +314,7 @@ namespace BetterExplosivesClass
         private void ApplySelfDamageAndFriendlyFire(
             in CandidateExplosion cand,
             bool selfDamage,
+            bool isServerWorld,
             in WorldInfoCD worldInfo,
             ShieldedPlayersTracker<Entity> tracker)
         {
@@ -306,7 +330,7 @@ namespace BetterExplosivesClass
                 return;
             }
 
-            if (tracker == null)
+            if (!isServerWorld || tracker == null)
             {
                 return;
             }

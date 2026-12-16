@@ -79,5 +79,28 @@ namespace BetterExplosivesClass.Tests
             var mod = new BetterExplosivesMod();
             Assert.False(mod.CanBeUnloaded());
         }
+
+        [Fact]
+        public void ExplosiveMath_ShouldRunInWorld_RunsOnServerAndLocalHostClient_SkipsRemoteVanillaClient()
+        {
+            Assert.True(ExplosiveMath.ShouldRunInWorld(isServerWorld: true, hasLocalServerWorld: true));
+            Assert.True(ExplosiveMath.ShouldRunInWorld(isServerWorld: true, hasLocalServerWorld: false));
+            Assert.True(ExplosiveMath.ShouldRunInWorld(isServerWorld: false, hasLocalServerWorld: true));
+            Assert.False(ExplosiveMath.ShouldRunInWorld(isServerWorld: false, hasLocalServerWorld: false));
+        }
+
+        [Fact]
+        public void ExplosiveScalingPreSystem_SupportsClientPredictionWithLocalServerGuard()
+        {
+            var filter = (WorldSystemFilterAttribute)typeof(ExplosiveScalingPreSystem)
+                .GetCustomAttributes(typeof(WorldSystemFilterAttribute), inherit: false)
+                .Single();
+
+            Assert.True((filter.FilterFlags & WorldSystemFilterFlags.ServerSimulation) != 0);
+            Assert.True((filter.FilterFlags & WorldSystemFilterFlags.ClientSimulation) != 0);
+
+            string preSrc = File.ReadAllText(Path.Combine(RepoRoot, "Scripts", "Systems", "ExplosiveScalingPreSystem.cs"));
+            Assert.Contains("ExplosiveMath.ShouldRunInWorld", preSrc);
+        }
     }
 }
