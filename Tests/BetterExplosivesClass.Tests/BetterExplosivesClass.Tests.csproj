@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <IsPackable>false</IsPackable>
+    <CoreKeeperManaged>D:\SteamLibrary\steamapps\common\Core Keeper\CoreKeeper_Data\Managed</CoreKeeperManaged>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Scripts\**\*.cs" LinkBase="ModScripts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(CoreKeeperManaged)\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(CoreKeeperManaged)\Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="Pug.Base"><HintPath>$(CoreKeeperManaged)\Pug.Base.dll</HintPath></Reference>
+    <Reference Include="Pug.ECS.Components"><HintPath>$(CoreKeeperManaged)\Pug.ECS.Components.dll</HintPath></Reference>
+    <Reference Include="Pug.ECS.Extensions"><HintPath>$(CoreKeeperManaged)\Pug.ECS.Extensions.dll</HintPath></Reference>
+    <Reference Include="Pug.Other"><HintPath>$(CoreKeeperManaged)\Pug.Other.dll</HintPath></Reference>
+    <Reference Include="Pug.UnityExtensions"><HintPath>$(CoreKeeperManaged)\Pug.UnityExtensions.dll</HintPath></Reference>
+    <Reference Include="PugMod.Integration"><HintPath>$(CoreKeeperManaged)\PugMod.Integration.dll</HintPath></Reference>
+    <Reference Include="PugMod.Platform"><HintPath>$(CoreKeeperManaged)\PugMod.Platform.dll</HintPath></Reference>
+    <Reference Include="PugMod.SDK.Runtime"><HintPath>$(CoreKeeperManaged)\PugMod.SDK.Runtime.dll</HintPath></Reference>
+    <Reference Include="Unity.Burst"><HintPath>$(CoreKeeperManaged)\Unity.Burst.dll</HintPath></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(CoreKeeperManaged)\Unity.Collections.dll</HintPath></Reference>
+    <Reference Include="Unity.Entities"><HintPath>$(CoreKeeperManaged)\Unity.Entities.dll</HintPath></Reference>
+    <Reference Include="Unity.Mathematics"><HintPath>$(CoreKeeperManaged)\Unity.Mathematics.dll</HintPath></Reference>
+    <Reference Include="Unity.NetCode"><HintPath>$(CoreKeeperManaged)\Unity.NetCode.dll</HintPath></Reference>
+    <Reference Include="Unity.Physics"><HintPath>$(CoreKeeperManaged)\Unity.Physics.dll</HintPath></Reference>
+    <Reference Include="Unity.Transforms"><HintPath>$(CoreKeeperManaged)\Unity.Transforms.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(CoreKeeperManaged)\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(CoreKeeperManaged)\UnityEngine.InputLegacyModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(CoreKeeperManaged)\UnityEngine.PhysicsModule.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
